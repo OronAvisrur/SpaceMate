@@ -43,15 +43,15 @@ export default function LoginPage() {
       await login(data.email, data.password);
       router.push('/dashboard');
     } catch (err: any) {
-      if (err.response?.data?.errors) {
-        err.response.data.errors.forEach((error: any) => {
-          setError(error.field.replace('body.', '') as keyof LoginFormData, {
-            message: error.message,
-          });
-        });
+      // Backend may throw a generic error (like "Invalid email or password")
+      if (err.message) {
+        setError('email', { message: err.message });
+      } else {
+        setError('email', { message: 'Login failed. Please try again.' });
       }
     }
   };
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-12 px-4 sm:px-6 lg:px-8">
