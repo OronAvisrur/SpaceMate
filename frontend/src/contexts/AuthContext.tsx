@@ -108,7 +108,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       dispatch({ type: 'AUTH_START' });
       
       const response = await apiClient.login({ email, password });
-      const { user, accessToken, refreshToken } = response.data;
+      const { user, tokens } = response.data;
+      const { accessToken, refreshToken } = tokens;
+
       
       // Only access localStorage in browser
       if (typeof window !== 'undefined') {
@@ -130,7 +132,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       dispatch({ type: 'AUTH_START' });
       
       const response = await apiClient.register(userData);
-      const { user, accessToken, refreshToken } = response.data;
+        const { user, tokens } = response.data;
+        const { accessToken, refreshToken } = tokens;
       
       // Only access localStorage in browser
       if (typeof window !== 'undefined') {
