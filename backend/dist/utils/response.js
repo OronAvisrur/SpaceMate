@@ -1,0 +1,32 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.sendError = exports.sendSuccess = void 0;
+/**
+ * Send successful response
+ */
+const sendSuccess = (res, message, data, statusCode = 200) => {
+    const response = {
+        success: true,
+        message,
+    };
+    if (data !== undefined) {
+        response.data = data;
+    }
+    return res.status(statusCode).json(response);
+};
+exports.sendSuccess = sendSuccess;
+/**
+ * Send error response
+ */
+const sendError = (res, message, errors = [], statusCode = 400) => {
+    const response = {
+        success: false,
+        message,
+    };
+    if (errors.length > 0) {
+        response.errors = errors;
+    }
+    return res.status(statusCode).json(response);
+};
+exports.sendError = sendError;
+//# sourceMappingURL=response.js.map

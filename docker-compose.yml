@@ -1,16 +1,45 @@
+version: '3.9'
+
 services:
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     ports:
-      - "5005:5005"
+      - '5005:5005'
     environment:
       - NODE_ENV=development
+      - PORT=5005
+      - MONGODB_URI=mongodb://mongo:27017/spacemate
+      - JWT_SECRET=spacemate_secret_4321
+      - JWT_REFRESH_SECRET=spacemate_refresh_secret_4321
+      - FRONTEND_URL=http://localhost:3000
+    depends_on:
+      - mongo
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:5005/api
     ports:
-      - "3000:3000"
+      - '3000:3000'
     environment:
-      - NEXT_PUBLIC_API_URL=http://backend:5005/api
+      - NEXT_PUBLIC_API_URL=http://localhost:5005/api
     depends_on:
       - backend
+
+  mongo:
+    image: mongo:6.0
+    container_name: spacemate-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
